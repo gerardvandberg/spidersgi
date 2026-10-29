@@ -61620,7 +61620,7 @@ MonoBehaviour:
   motor: {fileID: 0}
   cabeza: {fileID: 0}
   controlador: {fileID: 0}
-  "prefabVi\xF1eta": {fileID: 0}
+  "prefabVi\xF1eta": {fileID: 8429981633443581383, guid: 6c8af5c8012f01440af6cb2bc3eb987c, type: 3}
   velocidadInicio: 4
   velocidadMaximoEfecto: 20
   usarGiroCabeza: 1
