@@ -28,7 +28,7 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
     [Header("Apertura")]
     [Tooltip("Apertura con efecto máximo (1 = sin viñeta).")]
     [SerializeField, Range(0f, 1f)] float aperturaCerrada = 0.4f;
-    [SerializeField, Range(0f, 1f)] float intensidadMaxima = 1f;
+    [SerializeField, Range(0f, 1f)] float intensidadMaxima = 0.4f;
     [SerializeField] float tiempoCierre = 0.12f;
     [SerializeField] float tiempoApertura = 0.5f;
 
