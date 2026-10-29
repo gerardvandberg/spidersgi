@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3079198284340563994
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1322611367489327858}
+  m_Layer: 0
+  m_Name: LaserGunGancho
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1322611367489327858
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3079198284340563994}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4904380823565162554}
+  - {fileID: 7810180907112298268}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4905563830227973725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7810180907112298268}
+  m_Layer: 0
+  m_Name: Salida
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7810180907112298268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4905563830227973725}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1167, y: 0.0738, z: 0.2188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1322611367489327858}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4865406171855175633
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1322611367489327858}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.1125
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.104
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.03735
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.22085401
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.22085401
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.67173177
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.67173177
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+      propertyPath: m_Name
+      value: LaserGunModel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+--- !u!4 &4904380823565162554 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 68b29b58c696437a927772a68f43527f, type: 3}
+  m_PrefabInstance: {fileID: 4865406171855175633}
+  m_PrefabAsset: {fileID: 0}
