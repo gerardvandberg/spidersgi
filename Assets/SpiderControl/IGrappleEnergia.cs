@@ -7,7 +7,7 @@ public interface IGrappleEnergia
     /// <summary>Se consulta al pulsar el gatillo.</summary>
     bool PuedeDisparar(GrappleHand mano);
 
-    /// <summary>Se consulta cada frame con la cuerda lanzada o enganchada; false = retraer.</summary>
+    /// <summary>Se consulta cada frame con la cuerda enganchada; false = deja de tirar, pero no la suelta.</summary>
     bool PuedeMantener(GrappleHand mano);
 
     void AlDisparar(GrappleHand mano);

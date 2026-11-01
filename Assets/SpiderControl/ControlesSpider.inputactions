@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "ControlesSpider",
+    "maps": [
+        {
+            "name": "Jugador",
+            "id": "6a0e6ae7-4e45-480d-96e4-0eec9cba801b",
+            "actions": [
+                {
+                    "name": "Giro180",
+                    "type": "Button",
+                    "id": "60481ad2-2834-45f5-ad6f-75c9b2c37848",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "AbrirMenu",
+                    "type": "Button",
+                    "id": "6b09034b-07e2-4fd1-a31f-25e668167a12",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "ff842d9e-5c1c-4078-a5c8-e6a2a373f695",
+                    "path": "<XRController>{RightHand}/thumbstickClicked",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Giro180",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6d4a4335-3183-44ab-ba30-e143c2dd9add",
+                    "path": "<XRController>{LeftHand}/{MenuButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AbrirMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

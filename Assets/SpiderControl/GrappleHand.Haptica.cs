@@ -1,32 +1,39 @@
 using UnityEngine;
+using UnityEngine.XR;
 
-/// <summary>Vibración del mando: pulsos al disparar/enganchar y vibración continua según la velocidad al tirar.</summary>
+/// <summary>
+/// Vibración del mando: pulsos al disparar/enganchar y vibración continua según la velocidad al tirar.
+/// Usa la API de XR de Unity, que funciona con cualquier runtime OpenXR (OVRInput solo vibra con el runtime de Meta).
+/// </summary>
 public partial class GrappleHand
 {
-    bool vibrando;
+    // Amplitud (0..1) y duración (s) de cada pulso
+    const float AmplitudPulsoDisparo = 0.25f, DuracionPulsoDisparo = 0.08f;
+    const float AmplitudPulsoEnganche = 0.8f, DuracionPulsoEnganche = 0.1f;
+
+    // Vibración continua al tirar: de parado a velocidad máxima
+    const float AmplitudTironMinima = 0.04f, AmplitudTironMaxima = 0.3f;
+
     float pulsoHasta;
-    float pulsoAmplitud;
+
+    InputDevice Mando => InputDevices.GetDeviceAtXRNode(manoIzquierda ? XRNode.LeftHand : XRNode.RightHand);
+
+    void PulsoDisparo() => Pulso(AmplitudPulsoDisparo, DuracionPulsoDisparo);
+    void PulsoEnganche() => Pulso(AmplitudPulsoEnganche, DuracionPulsoEnganche);
 
     void Pulso(float amplitud, float duracion)
     {
-        pulsoAmplitud = amplitud;
+        Mando.SendHapticImpulse(0, amplitud, duracion);
         pulsoHasta = Time.time + duracion;
     }
 
     void ActualizarVibracion()
     {
-        float amp = Time.time < pulsoHasta ? pulsoAmplitud
-                  : rampa > 0.01f ? Mathf.Lerp(0.04f, 0.3f, motor.VelocidadNormalizada) * rampa
-                  : 0f;
-
-        if (amp <= 0f && !vibrando) return;
-        OVRInput.SetControllerVibration(amp > 0f ? 0.6f : 0f, amp, mano);
-        vibrando = amp > 0f;
+        // Cada impulso sustituye al anterior: no se pisa un pulso mientras dura
+        if (Time.time < pulsoHasta || rampa <= 0.01f) return;
+        float amplitud = Mathf.Lerp(AmplitudTironMinima, AmplitudTironMaxima, motor.VelocidadNormalizada) * rampa;
+        Mando.SendHapticImpulse(0, amplitud, Time.deltaTime * 2f); // dura hasta el siguiente frame
     }
 
-    void OnDisable()
-    {
-        if (vibrando) OVRInput.SetControllerVibration(0f, 0f, mano);
-        vibrando = false;
-    }
+    void OnDisable() => Mando.StopHaptics();
 }

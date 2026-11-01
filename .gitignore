@@ -112,8 +112,3 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
-
-# Manos VR: no se versionan (ver Assets/VR_Hands/LEEME.md)
-/[Aa]ssets/VR_Hands/*
-!/[Aa]ssets/VR_Hands/LEEME.md
-!/[Aa]ssets/VR_Hands/LEEME.md.meta

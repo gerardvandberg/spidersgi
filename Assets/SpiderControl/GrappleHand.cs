@@ -9,22 +9,29 @@ public partial class GrappleHand : MonoBehaviour
 {
     public enum Estado { Inactivo, Disparando, Enganchado, Retrayendo }
 
+    // Por debajo de esta distancia (m) las direcciones dejan de ser fiables
+    const float DistanciaMinima = 0.01f;
+
     [Header("Mano")]
     [SerializeField] bool manoIzquierda;
+    [Tooltip("Salida de la cuerda en coordenadas locales de la mano (m) cuando no hay Punto Salida.")]
     [SerializeField] Vector3 offsetSalida = new Vector3(0f, 0f, 0.06f);
-    [Tooltip("Punto del que sale la cuerda.")]
+    [Tooltip("Punto del que sale la cuerda (p. ej. la boca de un arma). Si está vacío se usa Offset Salida.")]
     [SerializeField] Transform puntoSalida;
-    [Tooltip("Rotación aplicada a la dirección de apuntado.")]
+    [Tooltip("Rotación (grados) aplicada a la dirección de apuntado.")]
     [SerializeField] Vector3 correccionApuntado = Vector3.zero;
 
     [Header("Puntería")]
     [SerializeField] LayerMask capasAgarrables = Physics.DefaultRaycastLayers;
+    [Tooltip("Alcance de la cuerda (m).")]
     [SerializeField] float distanciaMaxima = 35f;
-    [Tooltip("Radio del spherecast de ayuda a la puntería.")]
+    [Tooltip("Radio (m) del spherecast: permite enganchar aunque no se apunte exactamente.")]
     [SerializeField] float radioAyuda = 0.3f;
 
     [Header("Entrada")]
+    [Tooltip("Presión del gatillo (0..1) a partir de la cual se dispara.")]
     [SerializeField, Range(0.1f, 1f)] float umbralPulsar = 0.6f;
+    [Tooltip("Presión del gatillo (0..1) por debajo de la cual se suelta. Más baja que Umbral Pulsar para que no parpadee.")]
     [SerializeField, Range(0.05f, 0.9f)] float umbralSoltar = 0.35f;
 
     [Header("Bloqueo del disparo")]
@@ -104,6 +111,8 @@ public partial class GrappleHand : MonoBehaviour
         ActualizarEstado(dt);
         ActualizarTiron(dt);
         ActualizarVibracion();
+
+        // La retracción termina cuando la cuerda ya no se ve y el tirón se ha apagado del todo
         if (estado == Estado.Retrayendo && fraccion <= 0f && rampa <= 0f) estado = Estado.Inactivo;
     }
 
@@ -123,17 +132,15 @@ public partial class GrappleHand : MonoBehaviour
             Retraer();
         }
 
-        if (!Lanzada) return;
-        bool sinEnergia = Energia != null && !Energia.PuedeMantener(this);
-        if (sinEnergia || (soltarSiSeBloquea && !CondicionesPermiten())) Retraer();
+        if (Lanzada && soltarSiSeBloquea && !CondicionesPermiten()) Retraer();
     }
 
     bool CondicionesPermiten()
     {
         if (!DisparoHabilitado) return false;
         if (condiciones != null)
-            foreach (var c in condiciones)
-                if (c != null && c.isActiveAndEnabled && !c.PermiteDisparar(this)) return false;
+            foreach (var condicion in condiciones)
+                if (condicion != null && condicion.isActiveAndEnabled && !condicion.PermiteDisparar(this)) return false;
         return true;
     }
 
@@ -141,15 +148,15 @@ public partial class GrappleHand : MonoBehaviour
     {
         if (Lanzada) return;
 
-        Vector3 o = Origen, d = Direccion;
-        huboImpacto = BuscarImpacto(o, d, out RaycastHit h);
-        objetivo = huboImpacto ? h.collider.transform : null;
-        destinoMundo = huboImpacto ? h.point : o + d * distanciaMaxima;
-        if (huboImpacto) puntoLocal = objetivo.InverseTransformPoint(h.point);
+        Vector3 origen = Origen, direccion = Direccion;
+        huboImpacto = BuscarImpacto(origen, direccion, out RaycastHit impacto);
+        objetivo = huboImpacto ? impacto.collider.transform : null;
+        destinoMundo = huboImpacto ? impacto.point : origen + direccion * distanciaMaxima;
+        if (huboImpacto) puntoLocal = objetivo.InverseTransformPoint(impacto.point);
 
         estado = Estado.Disparando;
         fraccion = 0f;
-        Pulso(0.25f, 0.08f);
+        PulsoDisparo();
         Energia?.AlDisparar(this);
     }
 
@@ -158,7 +165,7 @@ public partial class GrappleHand : MonoBehaviour
         estado = Estado.Enganchado;
         tiempoEnganchado = 0f;
         IniciarTiron();
-        Pulso(0.8f, 0.1f);
+        PulsoEnganche();
         pulsoVisual = 1f;
     }
 
@@ -169,17 +176,19 @@ public partial class GrappleHand : MonoBehaviour
         Energia?.AlSoltar(this);
     }
 
-    bool BuscarImpacto(Vector3 origen, Vector3 dir, out RaycastHit mejor)
+    // El impacto más cercano que no sea el propio jugador
+    bool BuscarImpacto(Vector3 origen, Vector3 direccion, out RaycastHit mejor)
     {
         mejor = default;
         mejor.distance = float.MaxValue;
 
-        int n = Physics.SphereCastNonAlloc(origen, radioAyuda, dir, bufer, distanciaMaxima, capasAgarrables, QueryTriggerInteraction.Ignore);
-        for (int i = 0; i < n; i++)
+        int numImpactos = Physics.SphereCastNonAlloc(origen, radioAyuda, direccion, bufer, distanciaMaxima, capasAgarrables, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < numImpactos; i++)
         {
-            RaycastHit h = bufer[i];
-            bool valido = h.distance > 0.001f && !h.collider.transform.IsChildOf(motor.transform); // ni dentro del collider ni el propio jugador
-            if (valido && h.distance < mejor.distance) mejor = h;
+            RaycastHit impacto = bufer[i];
+            bool empiezaDentro = impacto.distance <= 0.001f; // el spherecast ya tocaba ese collider al salir
+            bool esJugador = impacto.collider.transform.IsChildOf(motor.transform);
+            if (!empiezaDentro && !esJugador && impacto.distance < mejor.distance) mejor = impacto;
         }
         return mejor.distance < float.MaxValue;
     }
@@ -189,7 +198,8 @@ public partial class GrappleHand : MonoBehaviour
         switch (estado)
         {
             case Estado.Disparando:
-                fraccion += velocidadDisparo * dt / Mathf.Max(Vector3.Distance(Origen, Destino), 0.01f);
+                // La punta avanza a velocidad constante, sea cual sea la distancia al destino
+                fraccion += velocidadDisparo * dt / Mathf.Max(Vector3.Distance(Origen, Destino), DistanciaMinima);
                 if (fraccion < 1f) break;
                 fraccion = 1f;
                 if (huboImpacto) Enganchar(); else Retraer();
@@ -198,8 +208,8 @@ public partial class GrappleHand : MonoBehaviour
             case Estado.Enganchado:
                 tiempoEnganchado += dt;
                 bool objetivoDestruido = objetivo == null;
-                bool llego = soltarAlLlegar && Vector3.Distance(motor.CentroCuerpo, Destino) < distanciaSoltar;
-                if (objetivoDestruido || llego) Retraer();
+                bool llegoAlAncla = soltarAlLlegar && Vector3.Distance(motor.CentroCuerpo, Destino) < distanciaSoltar;
+                if (objetivoDestruido || llegoAlAncla) Retraer();
                 break;
 
             case Estado.Retrayendo:
