@@ -55316,6 +55316,7 @@ GameObject:
   - component: {fileID: 1380541800}
   - component: {fileID: 1380541799}
   - component: {fileID: 1380541806}
+  - component: {fileID: 1380541807}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -55661,6 +55662,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  grabbingHand: 5
+  vibrationStrength: 0.3
   onRecharge:
     m_PersistentCalls:
       m_Calls:
@@ -55672,10 +55675,35 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 0
+          m_FloatArgument: 1
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1380541807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380541797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49b9a26a66a4e140866d1ed54fac6c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
+  maxima: 100
+  costeDisparo: 5
+  costeTiron: 8
+  infinita: 0
+  alCambiar:
+    m_PersistentCalls:
+      m_Calls: []
+  alRecargar:
+    m_PersistentCalls:
+      m_Calls: []
+  alAgotarse:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1380695806 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 2509cc5763ca17f4598bf61fd585a93e, type: 3}
@@ -81473,6 +81501,7 @@ GameObject:
   - component: {fileID: 2011316247}
   - component: {fileID: 2011316253}
   - component: {fileID: 2011316254}
+  - component: {fileID: 2011316255}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -81818,6 +81847,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  grabbingHand: 4
+  vibrationStrength: 0.3
   onRecharge:
     m_PersistentCalls:
       m_Calls:
@@ -81829,10 +81860,35 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 0
+          m_FloatArgument: 1
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2011316255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011316245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d49b9a26a66a4e140866d1ed54fac6c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
+  maxima: 100
+  costeDisparo: 5
+  costeTiron: 8
+  infinita: 0
+  alCambiar:
+    m_PersistentCalls:
+      m_Calls: []
+  alRecargar:
+    m_PersistentCalls:
+      m_Calls: []
+  alAgotarse:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2011980821
 PrefabInstance:
   m_ObjectHideFlags: 0

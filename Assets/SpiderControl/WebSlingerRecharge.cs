@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR;
 
 public class WebSlingerRecharge : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class WebSlingerRecharge : MonoBehaviour
     [Tooltip("Energy per second (Y) after shaking for X seconds.")]
     [SerializeField] private AnimationCurve rechargeRate = new(
         new Keyframe(0f, 2f, 0f, 0f), new Keyframe(1f, 8f, 12f, 12f), new Keyframe(3f, 50f, 30f, 30f));
+    [SerializeField] private XRNode grabbingHand;
+
+    [SerializeField, Range(0f, 1f)]
+    private float vibrationStrength = 0.3f;
 
     [Tooltip("Energy gained this frame. Connect it to WebSlingerEnergia.Sumar.")]
     public UnityEvent<float> onRecharge = new();
@@ -45,6 +50,21 @@ public class WebSlingerRecharge : MonoBehaviour
         shakeSeconds = 0f;
     }
 
+    private void Vibrate()
+    {
+        InputDevice controller =
+            InputDevices.GetDeviceAtXRNode(grabbingHand);
+
+        if (controller.isValid)
+        {
+            controller.SendHapticImpulse(
+                0,
+                vibrationStrength,
+                0.05f
+            );
+        }
+    }
+
     void Update()
     {
         if (!isHeld || Time.deltaTime <= 0f) return;
@@ -62,6 +82,7 @@ public class WebSlingerRecharge : MonoBehaviour
             return;
         }
 
+        Vibrate();
         shakeSeconds += Time.deltaTime;
         onRecharge.Invoke(rechargeRate.Evaluate(shakeSeconds) * Time.deltaTime);
     }
