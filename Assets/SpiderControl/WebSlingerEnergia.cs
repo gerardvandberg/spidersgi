@@ -2,21 +2,20 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Energía compartida de los lanzarredes. Disparar y tirar la gastan; Sumar() la recarga
-/// (conéctalo al onRecharge de WebSlingerRecharge). Va en el Camera Rig: los GrappleHand la encuentran solos.
+/// Energía compartida de los lanzarredes.
 /// </summary>
 public class WebSlingerEnergia : MonoBehaviour, IGrappleEnergia
 {
-    [Tooltip("Energía con la carga llena.")]
+    [Tooltip("Energía máxima.")]
     [SerializeField] float maxima = 100f;
-    [Tooltip("Energía que gasta cada disparo. Sin esta cantidad no se puede disparar.")]
-    [SerializeField] float costeDisparo = 5f;
-    [Tooltip("Gasto por segundo tirando con intensidad 1 (intensidad = multiplicador del gatillo × rampa del tirón).")]
-    [SerializeField] float costeTiron = 8f;
+    [Tooltip("Energía por disparo.")]
+    [SerializeField] float costeDisparo = 4f;
+    [Tooltip("Gasto por segundo al tirar.")]
+    [SerializeField] float costeTiron = 2f;
     [Tooltip("Sin gasto de energía.")]
     [SerializeField] bool infinita;
 
-    [Tooltip("Energía restante (0..1) cada vez que cambia. Conéctalo, p. ej., a Image.fillAmount de la barra.")]
+    [Tooltip("Energía restante (0..1) al cambiar.")]
     public UnityEvent<float> alCambiar = new();
     public UnityEvent alRecargar = new();
     public UnityEvent alAgotarse = new();
@@ -55,7 +54,6 @@ public class WebSlingerEnergia : MonoBehaviour, IGrappleEnergia
     public void Sumar(float cantidad) => Actual += cantidad;
 
     public bool PuedeDisparar(GrappleHand mano) => infinita || actual >= costeDisparo;
-    public bool PuedeMantener(GrappleHand mano) => infinita || actual > 0f;
     public void AlDisparar(GrappleHand mano) => Gastar(costeDisparo);
     public void AlTirar(GrappleHand mano, float intensidad, float dt) => Gastar(costeTiron * intensidad * dt);
     public void AlSoltar(GrappleHand mano) { }

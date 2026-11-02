@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Condición con un interruptor por mano. Los métodos públicos se pueden enlazar desde UnityEvents.
+/// Condición con un interruptor por mano.
 /// </summary>
 public class GrappleCondicionInterruptor : GrappleCondicion
 {
