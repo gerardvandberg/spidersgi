@@ -94,7 +94,7 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
         parametros.easeOutDelayTime = 0f;
         parametros.easeInTimeLock = false;
 
-        rotacionAnterior = cabeza.rotation;
+        rotacionAnterior = cabeza.localRotation;
     }
 
     void Update()
@@ -115,10 +115,10 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
         float porGiro = 0f;
         if (usarGiroCabeza)
         {
-            float gradosPorSegundo = Quaternion.Angle(rotacionAnterior, cabeza.rotation) / dt;
+            float gradosPorSegundo = Quaternion.Angle(rotacionAnterior, cabeza.localRotation) / dt;
             porGiro = Mathf.InverseLerp(giroInicio, giroMaximoEfecto, gradosPorSegundo) * moviendose;
         }
-        rotacionAnterior = cabeza.rotation;
+        rotacionAnterior = cabeza.localRotation;
 
         float objetivo = Mathf.Clamp01(Mathf.Max(porAceleracion, porVelocidad, porGiro)) * intensidadMaxima;
 
