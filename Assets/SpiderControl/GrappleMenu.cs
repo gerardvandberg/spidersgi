@@ -5,26 +5,24 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Menú para ajustar los ganchos (colores, longitud, grosor, energía). La acción Accion Abrir lo abre/cierra.
-/// La interfaz es un Canvas en world space con OVRRaycaster; se pulsa con el OVRInputModule del EventSystem.
-/// Los botones del Canvas llaman a los métodos públicos desde su On Click.
+/// Menú para ajustar los ganchos.
 /// </summary>
 public class GrappleMenu : MonoBehaviour
 {
     enum Anclaje { MandoDerecho, DelanteDeLaCabeza }
 
-    // El panel nunca aparece más de esta distancia (m) por debajo de los ojos
+    // Distancia máxima (m) del panel bajo los ojos
     const float BajadaMaximaPanel = 0.5f;
-    // Longitud (m) del rayo cuando no apunta al panel
+    // Longitud (m) del rayo sin panel
     const float LongitudRayo = 2f;
 
-    [Tooltip("Abre y cierra el menú. Puede definirse aquí o apuntar a una acción de un Input Actions asset.")]
+    [Tooltip("Abre y cierra el menú.")]
     [SerializeField] InputActionProperty accionAbrir;
-    [Tooltip("Dónde aparece el panel al abrirlo.")]
+    [Tooltip("Dónde aparece el panel.")]
     [SerializeField] Anclaje anclaje = Anclaje.MandoDerecho;
-    [Tooltip("Posición (m) en coordenadas locales del mando derecho (z = hacia donde apunta).")]
+    [Tooltip("Posición (m) local al mando derecho.")]
     [SerializeField] Vector3 offsetMando = new Vector3(0f, 0f, 0.5f);
-    [Tooltip("Posición (m) relativa a la cabeza, solo con su giro horizontal (z = delante, y = arriba).")]
+    [Tooltip("Posición (m) relativa a la cabeza.")]
     [SerializeField] Vector3 offsetCabeza = new Vector3(0f, -0.15f, 0.6f);
 
     [Header("Interfaz")]
@@ -35,7 +33,7 @@ public class GrappleMenu : MonoBehaviour
     [SerializeField] TMP_Text textoGrosor;
     [SerializeField] TMP_Text textoEnergia;
     [SerializeField] Toggle interruptorInfinita;
-    [Tooltip("Rayo visible desde el mando derecho hasta el panel. Opcional.")]
+    [Tooltip("Rayo del mando al panel. Opcional.")]
     [SerializeField] LineRenderer rayo;
 
     [Header("Ajustes")]
@@ -47,7 +45,7 @@ public class GrappleMenu : MonoBehaviour
     [SerializeField] Vector2 rangoGrosor = new Vector2(0.005f, 0.05f);
     [Tooltip("Cambio de grosor (m) por pulsación.")]
     [SerializeField] float pasoGrosor = 0.005f;
-    [Tooltip("Colores para la cuerda y el extremo, en orden cíclico.")]
+    [Tooltip("Colores de la cuerda y el extremo.")]
     [SerializeField] Color[] paleta =
     {
         new Color(0.9f, 0.95f, 1f), new Color(0.2f, 0.9f, 1f), new Color(0.3f, 0.5f, 1f), new Color(0.3f, 1f, 0.4f),
@@ -57,20 +55,20 @@ public class GrappleMenu : MonoBehaviour
     [Header("Energía")]
     [Tooltip("Si está vacío se busca en el jugador.")]
     [SerializeField] WebSlingerEnergia energia;
-    [Tooltip("Energía que suma o resta cada pulsación.")]
+    [Tooltip("Energía por pulsación.")]
     [SerializeField] float pasoEnergia = 10f;
 
     GrappleMotor motor;
     GrappleHand[] manos;
     Transform cabeza, puntero;
-    int iCuerda = -1, iExtremo = -1; // posición en la paleta; -1 = todavía con el color original
+    int iCuerda = -1, iExtremo = -1; // -1 = color original
 
     // Valores iniciales para Restablecer
     Color cuerda0, extremo0;
     float longitud0, grosor0;
     bool infinita0;
 
-    // Las dos manos tienen siempre los mismos ajustes: se leen de la primera
+    // Ambas manos comparten ajustes: se leen de la primera
     GrappleHand Referencia => manos[0];
 
     void Start()
@@ -144,9 +142,9 @@ public class GrappleMenu : MonoBehaviour
             }
             else
             {
-                // Solo el giro horizontal de la cabeza, para que no acabe en el suelo o el cielo
+                // Solo el giro horizontal de la cabeza
                 Vector3 frente = Vector3.ProjectOnPlane(cabeza.forward, Vector3.up);
-                if (frente.sqrMagnitude < 0.0001f) frente = Vector3.ProjectOnPlane(cabeza.up, Vector3.up); // mirando recto arriba o abajo
+                if (frente.sqrMagnitude < 0.0001f) frente = Vector3.ProjectOnPlane(cabeza.up, Vector3.up); // mirando arriba o abajo
                 posicion = cabeza.position + Quaternion.LookRotation(frente) * offsetCabeza;
             }
             // De cara a los ojos
@@ -155,7 +153,7 @@ public class GrappleMenu : MonoBehaviour
         }
         panel.gameObject.SetActive(abrir);
         if (rayo != null) rayo.enabled = abrir;
-        foreach (var mano in manos) mano.DisparoHabilitado = !abrir; // el gatillo no dispara con el menú abierto
+        foreach (var mano in manos) mano.DisparoHabilitado = !abrir; // no dispara con el menú abierto
     }
 
     // ---------------------------------------------------------------- Llamados desde los botones (On Click)
@@ -237,6 +235,6 @@ public class GrappleMenu : MonoBehaviour
         if (interruptorInfinita != null) interruptorInfinita.SetIsOnWithoutNotify(energia.Infinita);
     }
 
-    // Siguiente o anterior color de la paleta, dando la vuelta al llegar a un extremo
+    // Color siguiente o anterior, en bucle
     int Ciclar(int indice, int paso) => (indice + paso + paleta.Length) % paleta.Length;
 }

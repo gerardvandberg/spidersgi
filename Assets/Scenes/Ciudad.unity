@@ -55692,8 +55692,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
   maxima: 100
-  costeDisparo: 5
-  costeTiron: 8
+  costeDisparo: 4
+  costeTiron: 2
   infinita: 0
   alCambiar:
     m_PersistentCalls:
@@ -62503,8 +62503,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
   maxima: 100
-  costeDisparo: 5
-  costeTiron: 8
+  costeDisparo: 4
+  costeTiron: 2
   infinita: 0
   alCambiar:
     m_PersistentCalls:
@@ -81877,8 +81877,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
   maxima: 100
-  costeDisparo: 5
-  costeTiron: 8
+  costeDisparo: 4
+  costeTiron: 2
   infinita: 0
   alCambiar:
     m_PersistentCalls:

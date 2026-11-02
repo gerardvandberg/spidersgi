@@ -1,17 +1,16 @@
 using UnityEngine;
 
 /// <summary>
-/// Movimiento del jugador: combina el tirón de ambos ganchos, gravedad, arrastre y joystick.
-/// Solo traslada el rig, nunca lo rota (para evitar mareo).
+/// Movimiento del jugador. Solo traslada la cámara, nunca la rota.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 public class GrappleMotor : MonoBehaviour
 {
-    // Altura (m) de la cápsula: se ajusta a la cabeza dentro de este rango
+    // Rango de altura (m) de la cápsula
     const float AlturaMinima = 0.8f, AlturaMaxima = 2.2f;
-    // Desplazamiento mínimo del joystick (0..1) para que cuente
+    // Zona muerta del joystick (0..1)
     const float ZonaMuertaJoystick = 0.2f;
-    // Pequeña velocidad hacia abajo (m/s) en el suelo para que isGrounded siga siendo fiable
+    // Velocidad hacia abajo (m/s) para que isGrounded sea fiable
     const float VelocidadPegadoSuelo = -1f;
 
     [Header("Referencias")]
@@ -20,44 +19,63 @@ public class GrappleMotor : MonoBehaviour
     [Header("Física")]
     [Tooltip("Gravedad (m/s²).")]
     [SerializeField] float gravedad = 14f;
-    [Tooltip("Multiplicador de gravedad mientras se está enganchado.")]
+    [Tooltip("Multiplicador de gravedad enganchado.")]
     [SerializeField, Range(0f, 1f)] float factorGravedadEnganchado = 0.35f;
-    [Tooltip("Velocidad máxima (m/s) con el gatillo a intensidad normal.")]
+    [Tooltip("Tiempo (s) en cambiar de gravedad.")]
+    [SerializeField] float tiempoCambioGravedad = 0.35f;
+    [Tooltip("Multiplicador de gravedad en la cima de un salto.")]
+    [SerializeField, Range(0.2f, 1f)] float factorGravedadCima = 0.6f;
+    [Tooltip("Velocidad vertical (m/s) considerada cima.")]
+    [SerializeField] float velocidadCima = 2.5f;
+    [Tooltip("Velocidad máxima de caída (m/s).")]
+    [SerializeField] float velocidadCaidaMaxima = 18f;
+    [Tooltip("Velocidad máxima (m/s).")]
     [SerializeField] float velocidadMaxima = 26f;
     [Tooltip("Aceleración máxima (m/s²) sumando ambas manos.")]
     [SerializeField] float aceleracionMaxima = 45f;
-    [Tooltip("Rozamiento del aire: parte de la velocidad que se pierde por segundo.")]
+    [Tooltip("Velocidad perdida por segundo en el aire.")]
     [SerializeField] float arrastreAire = 0.12f;
-    [Tooltip("Variación máxima por segundo (m/s) del tope de velocidad al apretar o soltar el gatillo.")]
+    [Tooltip("Variación (m/s) del tope de velocidad por segundo.")]
     [SerializeField] float tasaTopeVelocidad = 15f;
 
     [Header("Joystick izquierdo")]
     [SerializeField] bool usarJoystick = true;
     [Tooltip("Velocidad al caminar (m/s).")]
     [SerializeField] float velocidadCaminar = 3.2f;
-    [Tooltip("Aceleración en el suelo (m/s²). También frena al soltar el joystick.")]
+    [Tooltip("Aceleración en el suelo (m/s²).")]
     [SerializeField] float aceleracionSuelo = 20f;
-    [Tooltip("Aceleración (m/s²) con el joystick en el aire.")]
+    [Tooltip("Aceleración en el aire (m/s²).")]
     [SerializeField] float controlAereo = 5f;
+
+    [Header("Aceleración percibida")]
+    [Tooltip("Tiempo (s) de suavizado de la aceleración.")]
+    [SerializeField] float suavizadoAceleracion = 0.15f;
 
     CharacterController cc;
     GrappleHand[] manos;
     Vector3 velocidad;
     float topeVelocidad;
     Vector3 posInicio;
+    float factorGravedad = 1f;
+    Vector3 velocidadRealAnterior;
+    Vector3 aceleracionPercibida;
 
     public Vector3 Velocidad => velocidad;
     public float VelocidadNormalizada => Mathf.Clamp01(velocidad.magnitude / Mathf.Max(topeVelocidad, 0.01f));
     public Vector3 CentroCuerpo => cc.bounds.center;
+    /// <summary>Aceleración real suavizada (m/s²).</summary>
+    public Vector3 AceleracionPercibida => aceleracionPercibida;
 
-    /// <summary>Vuelve al punto de inicio, parado y con los ganchos soltados.</summary>
+    /// <summary>Vuelve al punto de inicio.</summary>
     public void Reaparecer()
     {
         foreach (var mano in manos) mano.Cancelar();
         velocidad = Vector3.zero;
         topeVelocidad = velocidadMaxima;
+        velocidadRealAnterior = Vector3.zero;
+        aceleracionPercibida = Vector3.zero;
 
-        // El CharacterController ignora los cambios directos de posición mientras está activo
+        // El CharacterController ignora la posición mientras está activo
         cc.enabled = false;
         transform.position = posInicio;
         cc.enabled = true;
@@ -88,7 +106,7 @@ public class GrappleMotor : MonoBehaviour
         AjustarCapsula();
         Vector3 centro = CentroCuerpo;
 
-        // Tirón de los ganchos. Apretar más el gatillo sube tanto la aceleración como el tope de velocidad
+        // Tirón de los ganchos
         Vector3 aceleracion = Vector3.zero;
         bool tirando = false;
         float factorMayor = 1f;
@@ -103,12 +121,19 @@ public class GrappleMotor : MonoBehaviour
         topeVelocidad = Mathf.MoveTowards(topeVelocidad, velocidadMaxima * factorMayor, tasaTopeVelocidad * dt);
         Vector3 nuevaVelocidad = velocidad + aceleracion * dt;
 
-        // Gravedad
+        // Gravedad gradual, reducida en la cima
         bool apoyado = cc.isGrounded && !tirando;
+        float factorObjetivo = tirando ? factorGravedadEnganchado : 1f;
+        factorGravedad = Mathf.MoveTowards(factorGravedad, factorObjetivo, dt / Mathf.Max(tiempoCambioGravedad, 0.01f));
         if (apoyado && nuevaVelocidad.y <= 0f) nuevaVelocidad.y = VelocidadPegadoSuelo;
-        else nuevaVelocidad += Vector3.down * (gravedad * (tirando ? factorGravedadEnganchado : 1f) * dt);
+        else
+        {
+            float cima = Mathf.Lerp(factorGravedadCima, 1f, Mathf.Abs(nuevaVelocidad.y) / Mathf.Max(velocidadCima, 0.01f));
+            nuevaVelocidad += Vector3.down * (gravedad * factorGravedad * cima * dt);
+            nuevaVelocidad.y = Mathf.Max(nuevaVelocidad.y, -velocidadCaidaMaxima);
+        }
 
-        // Joystick: en el suelo también actúa como fricción
+        // Joystick, también frena en el suelo
         Vector3 entrada = usarJoystick ? LeerJoystick() : Vector3.zero;
         if (apoyado)
         {
@@ -122,7 +147,7 @@ public class GrappleMotor : MonoBehaviour
             nuevaVelocidad /= 1f + arrastreAire * dt;
         }
 
-        // Cuerda tensa: puede corregir la velocidad y empujar al jugador hacia el ancla
+        // Cuerda tensa
         Vector3 correccion = Vector3.zero;
         foreach (var mano in manos)
         {
@@ -132,9 +157,20 @@ public class GrappleMotor : MonoBehaviour
 
         velocidad = Vector3.ClampMagnitude(nuevaVelocidad, topeVelocidad);
         cc.Move(velocidad * dt + correccion);
+        MedirAceleracion(dt);
     }
 
-    // Alinea la cápsula con la posición real de la cabeza (Tracking Origin = Floor Level)
+    // Aceleración real (tras colisiones)
+    void MedirAceleracion(float dt)
+    {
+        Vector3 velocidadReal = cc.velocity;
+        Vector3 aceleracionReal = (velocidadReal - velocidadRealAnterior) / dt;
+        velocidadRealAnterior = velocidadReal;
+        float suavizado = 1f - Mathf.Exp(-dt / Mathf.Max(suavizadoAceleracion, 0.01f));
+        aceleracionPercibida = Vector3.Lerp(aceleracionPercibida, aceleracionReal, suavizado);
+    }
+
+    // Alinea la cápsula con la cabeza
     void AjustarCapsula()
     {
         Vector3 cabezaLocal = transform.InverseTransformPoint(cabeza.position);
@@ -143,7 +179,7 @@ public class GrappleMotor : MonoBehaviour
         cc.center = new Vector3(cabezaLocal.x, altura * 0.5f, cabezaLocal.z);
     }
 
-    // Dirección de caminar en el mundo según hacia dónde mira la cabeza
+    // Dirección de caminar según la cabeza
     Vector3 LeerJoystick()
     {
         Vector2 stick = OVRInput.Get(OVRInput.Axis2D.PrimaryThumbstick, OVRInput.Controller.LTouch);
@@ -151,7 +187,7 @@ public class GrappleMotor : MonoBehaviour
         return Quaternion.Euler(0f, cabeza.eulerAngles.y, 0f) * new Vector3(stick.x, 0f, stick.y);
     }
 
-    // Anula la velocidad hacia la superficie: desliza en vez de rebotar
+    // Desliza en vez de rebotar
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
         float haciaSuperficie = Vector3.Dot(velocidad, hit.normal);

@@ -1,43 +1,43 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>Dibujo de la cuerda (LineRenderer con onda helicoidal) y del marcador del extremo.</summary>
+/// <summary>Dibujo de la cuerda y del marcador del extremo.</summary>
 public partial class GrappleHand
 {
-    // Longitud de cuerda (m) a partir de la cual la onda tiene su amplitud completa
+    // Longitud (m) desde la que la onda tiene amplitud completa
     const float LongitudOndaCompleta = 8f;
-    // Rapidez (1/s) con la que el marcador vuelve a su tamaño tras el pulso de enganche
+    // Rapidez (1/s) del marcador al volver a su tamaño
     const float RecuperacionPulsoVisual = 4f;
 
     [Header("Visual de la cuerda")]
-    [Tooltip("Velocidad (m/s) a la que avanza la punta al disparar.")]
+    [Tooltip("Velocidad (m/s) de la punta al disparar.")]
     [SerializeField] float velocidadDisparo = 140f;
-    [Tooltip("Tiempo (s) que tarda la cuerda en recogerse.")]
+    [Tooltip("Tiempo (s) en recogerse.")]
     [SerializeField] float tiempoRetraccion = 0.15f;
     [Tooltip("Grosor de la cuerda (m).")]
     [SerializeField] float grosor = 0.02f;
     [SerializeField] Color colorCuerda = new Color(0.9f, 0.95f, 1f, 1f);
     [SerializeField] Material materialCuerda;
-    [Tooltip("Puntos del LineRenderer. Más = onda más suave.")]
+    [Tooltip("Puntos del LineRenderer.")]
     [SerializeField] int segmentos = 24;
-    [Tooltip("Amplitud de la onda (m) mientras la cuerda vuela.")]
+    [Tooltip("Amplitud de la onda (m) en vuelo.")]
     [SerializeField] float amplitudOnda = 0.25f;
     [Tooltip("Vueltas de la onda a lo largo de la cuerda.")]
     [SerializeField] float frecuenciaOnda = 3f;
     [Tooltip("Velocidad de giro de la onda (rad/s).")]
     [SerializeField] float velocidadOnda = 30f;
-    [Tooltip("Tiempo (s) en que la onda se reduce tras engancharse.")]
+    [Tooltip("Tiempo (s) en reducirse la onda al engancharse.")]
     [SerializeField] float tiempoAmortiguacionOnda = 0.35f;
 
     [Header("Extremo de la cuerda")]
-    [Tooltip("Grosor del último tramo de la cuerda respecto al resto.")]
+    [Tooltip("Grosor relativo del último tramo.")]
     [SerializeField] float multiplicadorGrosorExtremo = 3f;
     [SerializeField] Color colorExtremo = new Color(1f, 0.85f, 0.2f, 1f);
     [Tooltip("Tamaño del marcador (m) con la cuerda a 0 m.")]
     [SerializeField] float tamanoMarcador = 0.10f;
-    [Tooltip("Tamaño extra del marcador (m) por metro de distancia, para que se vea igual de lejos.")]
+    [Tooltip("Tamaño extra del marcador (m) por metro de distancia.")]
     [SerializeField] float tamanoPorMetro = 0.012f;
-    [Tooltip("Aumento de tamaño del marcador al engancharse (0.6 = +60 %).")]
+    [Tooltip("Aumento del marcador al engancharse (0.6 = +60 %).")]
     [SerializeField] float pulsoMarcador = 0.6f;
 
     LineRenderer cuerda;
@@ -72,7 +72,7 @@ public partial class GrappleHand
         if (materialCuerda == null) materialCuerdaPropio = new Material(Shader.Find("Sprites/Default"));
         cuerda.sharedMaterial = materialCuerda != null ? materialCuerda : materialCuerdaPropio;
         cuerda.positionCount = segmentos;
-        // Grosor normal hasta el 80 % de la cuerda; el último tramo engorda hacia el extremo
+        // El último 20 % engorda hacia el extremo
         cuerda.widthCurve = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.8f, 1f), new Keyframe(1f, Mathf.Max(1f, multiplicadorGrosorExtremo)));
         cuerda.enabled = false;
 
@@ -96,7 +96,7 @@ public partial class GrappleHand
         if (cuerda == null) return;
 
         cuerda.widthMultiplier = grosor;
-        // Color de la cuerda hasta el 60 % y transición al color del extremo
+        // Transición al color del extremo desde el 60 %
         var degradado = new Gradient();
         degradado.SetKeys(
             new[] { new GradientColorKey(colorCuerda, 0f), new GradientColorKey(colorCuerda, 0.6f), new GradientColorKey(colorExtremo, 1f) },
@@ -118,7 +118,7 @@ public partial class GrappleHand
         float largo = tramo.magnitude;
         Vector3 direccion = largo > 0.001f ? tramo / largo : transform.forward;
 
-        // Dos ejes perpendiculares a la cuerda para trazar la onda helicoidal alrededor de ella
+        // Ejes perpendiculares para la onda helicoidal
         Vector3 lado = Vector3.Cross(direccion, Vector3.up);
         if (lado.sqrMagnitude < 0.001f) lado = Vector3.Cross(direccion, Vector3.right); // cuerda vertical
         lado.Normalize();
@@ -131,7 +131,7 @@ public partial class GrappleHand
         {
             float t = i / (segmentos - 1f); // 0 en el origen, 1 en la punta
             float fase = t * frecuenciaOnda * Mathf.PI * 2f - Time.time * velocidadOnda;
-            float envolvente = Mathf.Sin(t * Mathf.PI); // la onda es 0 en los extremos y máxima en el centro
+            float envolvente = Mathf.Sin(t * Mathf.PI); // 0 en los extremos, máxima en el centro
             Vector3 onda = (lado * Mathf.Sin(fase) + arriba * Mathf.Cos(fase)) * (amplitud * envolvente);
             cuerda.SetPosition(i, origen + tramo * t + onda);
         }
