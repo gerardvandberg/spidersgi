@@ -51,6 +51,12 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
     [Tooltip("Tiempo (s) en abrirse.")]
     [SerializeField] float tiempoApertura = 0.5f;
 
+    [Header("Fundido a negro")]
+    [Tooltip("Tiempo (s) en cerrarse del todo.")]
+    [SerializeField] float tiempoFundidoCierre = 0.06f;
+    [Tooltip("Tiempo (s) en volver a abrirse.")]
+    [SerializeField] float tiempoFundidoApertura = 0.1f;
+
     [Header("Aspecto")]
     [Tooltip("Suavidad del borde (0 = borde nítido).")]
     [SerializeField, Range(0f, 1f)] float difuminado = 0.25f;
@@ -62,8 +68,12 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
     float velocidadIntensidad; // estado de SmoothDamp
     Quaternion rotacionAnterior;
     bool activa;
+    float fundido;
+    System.Action alFundirse;
 
     public VignetteParameters vignetteParameters => parametros;
+
+    public void FundidoANegro(System.Action enNegro) => alFundirse += enNegro;
 
     void Start()
     {
@@ -126,13 +136,16 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
         float tiempo = objetivo > intensidad ? tiempoCierre : tiempoApertura;
         intensidad = Mathf.SmoothDamp(intensidad, objetivo, ref velocidadIntensidad, tiempo);
 
+        ActualizarFundido(dt);
+
         // Suaviza el principio y el final del cierre
-        parametros.apertureSize = Mathf.Lerp(1f, aperturaCerrada, Mathf.SmoothStep(0f, 1f, intensidad));
-        parametros.featheringEffect = difuminado;
+        float apertura = Mathf.Lerp(1f, aperturaCerrada, Mathf.SmoothStep(0f, 1f, intensidad));
+        parametros.apertureSize = Mathf.Lerp(apertura, 0f, fundido);
+        parametros.featheringEffect = Mathf.Lerp(difuminado, 0f, fundido); // sin borde, para que no quede un hueco
         parametros.vignetteColor = color;
         parametros.vignetteColorBlend = color;
 
-        bool visible = intensidad > IntensidadVisible;
+        bool visible = intensidad > IntensidadVisible || fundido > 0f;
         if (visible != activa)
         {
             activa = visible;
@@ -141,8 +154,29 @@ public class ComfortVignette : MonoBehaviour, ITunnelingVignetteProvider
         }
     }
 
+    void ActualizarFundido(float dt)
+    {
+        if (alFundirse == null)
+        {
+            fundido = Mathf.MoveTowards(fundido, 0f, dt / Mathf.Max(tiempoFundidoApertura, 0.01f));
+            return;
+        }
+
+        fundido = Mathf.MoveTowards(fundido, 1f, dt / Mathf.Max(tiempoFundidoCierre, 0.01f));
+        if (fundido >= 1f) LlamarFundido();
+    }
+
+    void LlamarFundido()
+    {
+        var accion = alFundirse;
+        alFundirse = null;
+        accion?.Invoke();
+    }
+
     void OnDisable()
     {
+        LlamarFundido(); // no dejar un fundido pendiente sin ejecutar
+        fundido = 0f;
         if (activa && controlador != null) controlador.EndTunnelingVignette(this);
         activa = false;
     }
