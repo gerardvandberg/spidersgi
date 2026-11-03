@@ -158,7 +158,7 @@ GameObject:
   - component: {fileID: 1926291}
   - component: {fileID: 1926290}
   - component: {fileID: 1926289}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -637,7 +637,7 @@ GameObject:
   - component: {fileID: 10271835}
   - component: {fileID: 10271834}
   - component: {fileID: 10271833}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1037,7 +1037,7 @@ GameObject:
   - component: {fileID: 15945981}
   - component: {fileID: 15945979}
   - component: {fileID: 15945980}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Valor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1424,7 +1424,7 @@ GameObject:
   - component: {fileID: 25952227}
   - component: {fileID: 25952226}
   - component: {fileID: 25952225}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton -
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3561,7 +3561,7 @@ GameObject:
   - component: {fileID: 90416177}
   - component: {fileID: 90416176}
   - component: {fileID: 90416175}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Marca
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4037,7 +4037,7 @@ GameObject:
   - component: {fileID: 112141910}
   - component: {fileID: 112141912}
   - component: {fileID: 112141911}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Extremo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6092,7 +6092,7 @@ GameObject:
   - component: {fileID: 164029671}
   - component: {fileID: 164029670}
   - component: {fileID: 164029669}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton -
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8727,7 +8727,7 @@ GameObject:
   - component: {fileID: 237174559}
   - component: {fileID: 237174558}
   - component: {fileID: 237174557}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton Restablecer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11226,7 +11226,7 @@ GameObject:
   - component: {fileID: 309123900}
   - component: {fileID: 309123899}
   - component: {fileID: 309123898}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14595,7 +14595,7 @@ GameObject:
   - component: {fileID: 382149811}
   - component: {fileID: 382149810}
   - component: {fileID: 382149809}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20642,7 +20642,7 @@ GameObject:
   - component: {fileID: 542726598}
   - component: {fileID: 542726597}
   - component: {fileID: 542726596}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21899,68 +21899,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 17f3d60dae6c4024d980ef9e7722acaa, type: 3}
---- !u!1 &580385959
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 580385960}
-  - component: {fileID: 580385961}
-  m_Layer: 3
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &580385960
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 580385959}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1454506980}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &580385961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 580385959}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 0
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
 --- !u!1001 &580403587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22225,7 +22163,7 @@ GameObject:
   - component: {fileID: 587043643}
   - component: {fileID: 587043642}
   - component: {fileID: 587043641}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24437,7 +24375,7 @@ GameObject:
   - component: {fileID: 639712599}
   - component: {fileID: 639712598}
   - component: {fileID: 639712597}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25926,7 +25864,7 @@ GameObject:
   - component: {fileID: 671260575}
   - component: {fileID: 671260574}
   - component: {fileID: 671260573}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton +
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26107,7 +26045,7 @@ GameObject:
   - component: {fileID: 672429499}
   - component: {fileID: 672429498}
   - component: {fileID: 672429497}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton +
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27788,7 +27726,7 @@ GameObject:
   - component: {fileID: 707407538}
   - component: {fileID: 707407537}
   - component: {fileID: 707407536}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27973,7 +27911,7 @@ GameObject:
   - component: {fileID: 709962093}
   - component: {fileID: 709962092}
   - component: {fileID: 709962091}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Contenido
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28256,7 +28194,7 @@ GameObject:
   - component: {fileID: 716049013}
   - component: {fileID: 716049012}
   - component: {fileID: 716049010}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Interruptor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31175,7 +31113,7 @@ GameObject:
   - component: {fileID: 792888273}
   - component: {fileID: 792888271}
   - component: {fileID: 792888272}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Valor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31298,7 +31236,7 @@ GameObject:
   - component: {fileID: 799777588}
   - component: {fileID: 799777587}
   - component: {fileID: 799777586}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34892,7 +34830,7 @@ GameObject:
   - component: {fileID: 893735395}
   - component: {fileID: 893735397}
   - component: {fileID: 893735396}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Acciones
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36035,6 +35973,7 @@ MonoBehaviour:
   velocidadCambioFactor: 3
   cuerdaTensa: 1
   rigidezCuerda: 0.85
+  tiempoTensado: 0.06
   velocidadDisparo: 140
   tiempoRetraccion: 0.15
   grosor: 0.02
@@ -37351,7 +37290,7 @@ GameObject:
   - component: {fileID: 975639178}
   - component: {fileID: 975639177}
   - component: {fileID: 975639176}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Valor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37559,7 +37498,7 @@ GameObject:
   - component: {fileID: 980256968}
   - component: {fileID: 980256967}
   - component: {fileID: 980256966}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37797,7 +37736,7 @@ GameObject:
   - component: {fileID: 984643160}
   - component: {fileID: 984643162}
   - component: {fileID: 984643161}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: "Energ\xEDa"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40115,7 +40054,7 @@ GameObject:
   - component: {fileID: 1047283728}
   - component: {fileID: 1047283730}
   - component: {fileID: 1047283729}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Grosor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41668,7 +41607,7 @@ GameObject:
   - component: {fileID: 1086447995}
   - component: {fileID: 1086447994}
   - component: {fileID: 1086447993}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42165,7 +42104,7 @@ GameObject:
   - component: {fileID: 1098304428}
   - component: {fileID: 1098304427}
   - component: {fileID: 1098304426}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42536,81 +42475,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 47ef019eb3bddab469e56e5a31eebf68, type: 3}
   m_PrefabInstance: {fileID: 1102017836}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1102027327
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1102027328}
-  - component: {fileID: 1102027330}
-  - component: {fileID: 1102027329}
-  m_Layer: 3
-  m_Name: Image
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1102027328
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102027327}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1454506980}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1102027329
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102027327}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.7607843}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1102027330
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102027327}
-  m_CullTransparentMesh: 1
 --- !u!1 &1102135253 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 8c3b216cc2b6dc04496d15009bc913cd, type: 3}
@@ -43993,7 +43857,7 @@ GameObject:
   - component: {fileID: 1137753868}
   - component: {fileID: 1137753867}
   - component: {fileID: 1137753866}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45676,7 +45540,7 @@ GameObject:
   - component: {fileID: 1169949036}
   - component: {fileID: 1169949038}
   - component: {fileID: 1169949037}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Cuerda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45764,7 +45628,7 @@ GameObject:
   - component: {fileID: 1170333303}
   - component: {fileID: 1170333302}
   - component: {fileID: 1170333301}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48462,7 +48326,7 @@ GameObject:
   - component: {fileID: 1236336613}
   - component: {fileID: 1236336612}
   - component: {fileID: 1236336611}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51500,7 +51364,7 @@ GameObject:
   - component: {fileID: 1305231500}
   - component: {fileID: 1305231499}
   - component: {fileID: 1305231498}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52077,7 +51941,7 @@ GameObject:
   - component: {fileID: 1317956804}
   - component: {fileID: 1317956803}
   - component: {fileID: 1317956802}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52236,7 +52100,7 @@ GameObject:
   - component: {fileID: 1318896974}
   - component: {fileID: 1318896973}
   - component: {fileID: 1318896972}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton -
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53384,7 +53248,7 @@ GameObject:
   - component: {fileID: 1347268494}
   - component: {fileID: 1347268493}
   - component: {fileID: 1347268492}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54874,7 +54738,7 @@ GameObject:
   - component: {fileID: 1377419926}
   - component: {fileID: 1377419925}
   - component: {fileID: 1377419924}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton +
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57281,7 +57145,7 @@ GameObject:
   - component: {fileID: 1410316086}
   - component: {fileID: 1410316088}
   - component: {fileID: 1410316087}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Infinita
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59530,7 +59394,7 @@ GameObject:
   - component: {fileID: 1454506978}
   - component: {fileID: 1454506976}
   - component: {fileID: 1454506981}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: MenuGancho
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59544,7 +59408,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454506975}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee10491ef6d5d1d49a270cf6b09bdc19, type: 3}
   m_Name: 
@@ -59626,8 +59490,6 @@ RectTransform:
   m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1102027328}
-  - {fileID: 580385960}
   - {fileID: 709962090}
   m_Father: {fileID: 1499551418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -61215,7 +61077,7 @@ GameObject:
   - component: {fileID: 1502983235}
   - component: {fileID: 1502983234}
   - component: {fileID: 1502983233}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton +
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62416,6 +62278,11 @@ MonoBehaviour:
   cabeza: {fileID: 0}
   controlador: {fileID: 0}
   "prefabVi\xF1eta": {fileID: 8429981633443581383, guid: 6c8af5c8012f01440af6cb2bc3eb987c, type: 3}
+  aporteAceleracion: 0.8
+  aceleracionInicio: 22
+  aceleracionMaximoEfecto: 60
+  pesoVertical: 1.3
+  aporteVelocidad: 0.4
   velocidadInicio: 4
   velocidadMaximoEfecto: 20
   usarGiroCabeza: 1
@@ -62425,6 +62292,8 @@ MonoBehaviour:
   intensidadMaxima: 0.407
   tiempoCierre: 0.12
   tiempoApertura: 0.5
+  tiempoFundidoCierre: 0.06
+  tiempoFundidoApertura: 0.1
   difuminado: 0.25
   color: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1537300033
@@ -62442,6 +62311,10 @@ MonoBehaviour:
   cabeza: {fileID: 0}
   gravedad: 14
   factorGravedadEnganchado: 0.35
+  tiempoCambioGravedad: 0.35
+  factorGravedadCima: 0.6
+  velocidadCima: 2.5
+  velocidadCaidaMaxima: 18
   velocidadMaxima: 26
   aceleracionMaxima: 45
   arrastreAire: 0.12
@@ -62450,6 +62323,7 @@ MonoBehaviour:
   velocidadCaminar: 3.2
   aceleracionSuelo: 20
   controlAereo: 5
+  suavizadoAceleracion: 0.15
 --- !u!143 &1537300034
 CharacterController:
   m_ObjectHideFlags: 0
@@ -62561,6 +62435,7 @@ MonoBehaviour:
     m_Reference: {fileID: 3968817649375570697, guid: 591b5b4c37f0ec742aeedf0d5e479a02, type: 3}
   angulo: 180
   cabeza: {fileID: 0}
+  "vi\xF1eta": {fileID: 0}
 --- !u!1001 &1539722177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64746,7 +64621,7 @@ GameObject:
   - component: {fileID: 1610021229}
   - component: {fileID: 1610021228}
   - component: {fileID: 1610021227}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton -
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65822,7 +65697,7 @@ GameObject:
   - component: {fileID: 1642637468}
   - component: {fileID: 1642637467}
   - component: {fileID: 1642637466}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Valor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67280,7 +67155,7 @@ GameObject:
   - component: {fileID: 1675179338}
   - component: {fileID: 1675179337}
   - component: {fileID: 1675179336}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72300,6 +72175,7 @@ MonoBehaviour:
   velocidadCambioFactor: 3
   cuerdaTensa: 1
   rigidezCuerda: 0.85
+  tiempoTensado: 0.06
   velocidadDisparo: 140
   tiempoRetraccion: 0.15
   grosor: 0.02
@@ -74235,7 +74111,7 @@ GameObject:
   - component: {fileID: 1840730202}
   - component: {fileID: 1840730201}
   - component: {fileID: 1840730200}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton Reaparecer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74636,7 +74512,7 @@ GameObject:
   - component: {fileID: 1846720672}
   - component: {fileID: 1846720671}
   - component: {fileID: 1846720670}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton +
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78956,7 +78832,7 @@ GameObject:
   - component: {fileID: 1952259328}
   - component: {fileID: 1952259330}
   - component: {fileID: 1952259329}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Longitud
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79125,7 +79001,7 @@ GameObject:
   - component: {fileID: 1954170178}
   - component: {fileID: 1954170177}
   - component: {fileID: 1954170176}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82436,7 +82312,7 @@ GameObject:
   - component: {fileID: 2026704675}
   - component: {fileID: 2026704674}
   - component: {fileID: 2026704673}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Boton -
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82703,7 +82579,7 @@ GameObject:
   - component: {fileID: 2027612312}
   - component: {fileID: 2027612311}
   - component: {fileID: 2027612310}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Valor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86217,7 +86093,7 @@ GameObject:
   - component: {fileID: 2110573205}
   - component: {fileID: 2110573204}
   - component: {fileID: 2110573203}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86766,7 +86642,7 @@ GameObject:
   - component: {fileID: 2129261533}
   - component: {fileID: 2129261532}
   - component: {fileID: 2129261531}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Texto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
