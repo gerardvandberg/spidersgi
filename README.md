@@ -98,7 +98,6 @@ En aquesta secció descrivim els recursos que hem utilitzat per dur a terme aque
 | Configuració general de RV | [Introduction to VR in Unity (Valem)](https://www.youtube.com/playlist?list=PLrk7hDwk64-a_gf7mBBduQb3PEBYnG4fU) | Vídeo |
 | Ganxos i balanceig | [ADVANCED GRAPPLING HOOK in 11 MINUTES - Unity Tutorial](https://www.youtube.com/watch?v=TYzZsBl3OI0) | Vídeo |
 | Moviment del jugador | [CharacterController (Unity)](https://docs.unity3d.com/ScriptReference/CharacterController.html) | Documentació |
-| Corda | [LineRenderer (Unity)](https://docs.unity3d.com/ScriptReference/LineRenderer.html) | Documentació |
 | Escalada | [Introduction to VR in Unity - PART 9: CLIMBING (Valem)](https://www.youtube.com/watch?v=mHHYI7hzZ6M) | Vídeo |
 | Vinyeta | [Tunneling Vignette Controller (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.4/manual/tunneling-vignette-controller.html) | Documentació |
 | Gir | [Snap Turn Provider (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/snap-turn-provider.html) | Documentació |
@@ -106,7 +105,6 @@ En aquesta secció descrivim els recursos que hem utilitzat per dur a terme aque
 | Feedback hàptic | [Simple Haptic Feedback (XR Interaction Toolkit)](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.5/manual/simple-haptic-feedback.html) | Documentació |
 | Entrada dels comandaments | [Controller Input and Tracking Overview (OVRInput, Meta)](https://developers.meta.com/vr/documentation/unity/unity-ovrinput/) | Documentació |
 | Entrada dels comandaments | [Actions (Unity Input System)](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.8/manual/Actions.html) | Documentació |
-| Interfície 3D | [Creating UI in Unity (Brown VR Wiki)](https://www.vrwiki.cs.brown.edu/vr-development-software/unity/ui-in-unity) | Tutorial escrit |
 | Interfície 3D | [Creating a slider UI in Unity (Valem)](https://www.youtube.com/watch?v=yhB921bDLYA) | Vídeo |
 
 Addicionalment, hem fet servir models de llenguatge (LLM) com a suport per resoldre problemes (*troubleshooting*) i per trobar documentació.
