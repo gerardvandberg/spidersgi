@@ -51,16 +51,47 @@ public class GrappleMotor : MonoBehaviour
     [Tooltip("Tiempo (s) de suavizado de la aceleración.")]
     [SerializeField] float suavizadoAceleracion = 0.15f;
 
+    [Header("Escalada")]
+    [Tooltip("Multiplicador de gravedad tras impulsarse hacia arriba desde una pared.")]
+    [SerializeField, Range(0f, 1f)] float factorGravedadImpulso = 0.3f;
+    [Tooltip("Tiempo (s) con la gravedad reducida.")]
+    [SerializeField] float tiempoIngravidez = 0.4f;
+
     CharacterController cc;
     GrappleHand[] manos;
+    EscaladaMano[] escaladas;
     Vector3 velocidad;
     float topeVelocidad;
     Vector3 posInicio;
     float factorGravedad = 1f;
     Vector3 velocidadRealAnterior;
     Vector3 aceleracionPercibida;
+    EscaladaMano manoEscalando; // la última mano que se agarró manda
+    float ingravidezHasta;
 
     public Vector3 Velocidad => velocidad;
+    public bool Escalando => manoEscalando != null;
+
+    public void EmpezarEscalada(EscaladaMano mano)
+    {
+        manoEscalando = mano;
+        velocidad = Vector3.zero;
+        ingravidezHasta = 0f;
+        // Las cuerdas no tiran en la pared: se recogen
+        foreach (var gancho in manos) gancho.ForzarSoltar();
+    }
+
+    /// <summary>Sale con el impulso; hacia arriba, con gravedad reducida un momento.</summary>
+    public void TerminarEscalada(EscaladaMano mano, Vector3 impulso)
+    {
+        if (manoEscalando != mano) return;
+        manoEscalando = null;
+        velocidad = impulso;
+        if (impulso.y <= 0f) return;
+        factorGravedad = factorGravedadImpulso;
+        ingravidezHasta = Time.time + tiempoIngravidez;
+    }
+
     public float VelocidadNormalizada => Mathf.Clamp01(velocidad.magnitude / Mathf.Max(topeVelocidad, 0.01f));
     public Vector3 CentroCuerpo => cc.bounds.center;
     /// <summary>Aceleración real suavizada (m/s²).</summary>
@@ -70,6 +101,9 @@ public class GrappleMotor : MonoBehaviour
     public void Reaparecer()
     {
         foreach (var mano in manos) mano.Cancelar();
+        foreach (var mano in escaladas) mano.Cancelar();
+        manoEscalando = null;
+        ingravidezHasta = 0f;
         velocidad = Vector3.zero;
         topeVelocidad = velocidadMaxima;
         velocidadRealAnterior = Vector3.zero;
@@ -87,6 +121,7 @@ public class GrappleMotor : MonoBehaviour
         cc.minMoveDistance = 0f;
         topeVelocidad = velocidadMaxima;
         manos = GetComponentsInChildren<GrappleHand>(true);
+        escaladas = GetComponentsInChildren<EscaladaMano>(true);
         posInicio = transform.position;
     }
 
@@ -104,6 +139,16 @@ public class GrappleMotor : MonoBehaviour
         if (dt <= 0f) return;
 
         AjustarCapsula();
+
+        // Escalada: sin gravedad ni ganchos, el cuerpo sigue a la mano agarrada
+        if (manoEscalando != null)
+        {
+            velocidad = Vector3.zero;
+            cc.Move(manoEscalando.ConsumirDesplazamiento(dt));
+            MedirAceleracion(dt);
+            return;
+        }
+
         Vector3 centro = CentroCuerpo;
 
         // Tirón de los ganchos
@@ -124,6 +169,7 @@ public class GrappleMotor : MonoBehaviour
         // Gravedad gradual, reducida en la cima
         bool apoyado = cc.isGrounded && !tirando;
         float factorObjetivo = tirando ? factorGravedadEnganchado : 1f;
+        if (Time.time < ingravidezHasta) factorObjetivo = Mathf.Min(factorObjetivo, factorGravedadImpulso);
         factorGravedad = Mathf.MoveTowards(factorGravedad, factorObjetivo, dt / Mathf.Max(tiempoCambioGravedad, 0.01f));
         if (apoyado && nuevaVelocidad.y <= 0f) nuevaVelocidad.y = VelocidadPegadoSuelo;
         else

@@ -35920,6 +35920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 933654165}
   - component: {fileID: 933654166}
+  - component: {fileID: 933654167}
   m_Layer: 0
   m_Name: RightHandAnchor
   m_TagString: Untagged
@@ -36003,6 +36004,41 @@ MonoBehaviour:
   condiciones: []
   soltarSiSeBloquea: 1
   fuenteEnergia: {fileID: 0}
+--- !u!114 &933654167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933654164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abb2316b0c890434a98fe7a30016d228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscaladaMano
+  manoIzquierda: 0
+  grip:
+    m_UseReference: 1
+    m_Action:
+      m_Name: 
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 4512f6d2-af6c-4b2b-bdbe-158b25261458
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 187161793506945269, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  interactor: {fileID: 1842249726}
+  capasEscalables:
+    serializedVersion: 2
+    m_Bits: 251
+  offsetPalma: {x: 0.02, y: 0.02, z: 0.06}
+  radioContacto: 0.08
+  ayudaSegundaMano: 2.5
+  agarrarConGripMantenido: 1
+  multiplicadorImpulso: 1.3
+  impulsoMaximo: 9
 --- !u!1 &934075822 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: cc0981408e7c8db4f9f80a57938fd5e3, type: 3}
@@ -62324,6 +62360,8 @@ MonoBehaviour:
   aceleracionSuelo: 20
   controlAereo: 5
   suavizadoAceleracion: 0.15
+  factorGravedadImpulso: 0.3
+  tiempoIngravidez: 0.4
 --- !u!143 &1537300034
 CharacterController:
   m_ObjectHideFlags: 0
@@ -72124,6 +72162,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1795855335}
   - component: {fileID: 1795855336}
+  - component: {fileID: 1795855337}
   m_Layer: 0
   m_Name: LeftHandAnchor
   m_TagString: Untagged
@@ -72205,6 +72244,41 @@ MonoBehaviour:
   condiciones: []
   soltarSiSeBloquea: 1
   fuenteEnergia: {fileID: 0}
+--- !u!114 &1795855337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795855334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abb2316b0c890434a98fe7a30016d228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscaladaMano
+  manoIzquierda: 1
+  grip:
+    m_UseReference: 1
+    m_Action:
+      m_Name: 
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 320eaf0f-78bc-49a2-a7ed-233fd14a5856
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: -6131295136447488360, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  interactor: {fileID: 1203018753}
+  capasEscalables:
+    serializedVersion: 2
+    m_Bits: 251
+  offsetPalma: {x: -0.05, y: -0.05, z: 0.06}
+  radioContacto: 0.08
+  ayudaSegundaMano: 2.5
+  agarrarConGripMantenido: 1
+  multiplicadorImpulso: 1.3
+  impulsoMaximo: 9
 --- !u!1001 &1796360198
 PrefabInstance:
   m_ObjectHideFlags: 0

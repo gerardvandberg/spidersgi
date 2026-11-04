@@ -44,6 +44,7 @@ public partial class GrappleHand : MonoBehaviour
     static readonly RaycastHit[] bufer = new RaycastHit[16];
 
     GrappleMotor motor;
+    EscaladaMano escalada;
     OVRInput.Controller mano;
     Estado estado;
     bool gatilloPulsado;
@@ -93,6 +94,7 @@ public partial class GrappleHand : MonoBehaviour
     {
         mano = manoIzquierda ? OVRInput.Controller.LTouch : OVRInput.Controller.RTouch;
         motor = GetComponentInParent<GrappleMotor>();
+        escalada = GetComponent<EscaladaMano>();
         Energia = fuenteEnergia != null ? fuenteEnergia as IGrappleEnergia : GetComponentInParent<IGrappleEnergia>();
 
         if (motor == null) Debug.LogError("GrappleHand: no hay un GrappleMotor en los padres de este objeto.");
@@ -118,11 +120,13 @@ public partial class GrappleHand : MonoBehaviour
     {
         gatillo = OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger, mano);
 
-        if (!gatilloPulsado && gatillo >= umbralPulsar)
+        // Escalando, la mano de la pared no dispara y la otra espera a que te sueltes
+        bool enPared = escalada != null && escalada.Agarrado;
+        if (!gatilloPulsado && gatillo >= umbralPulsar && (enPared || !motor.Escalando))
         {
             // Se consume aunque esté bloqueado
             gatilloPulsado = true;
-            if (PuedeDisparar()) Disparar();
+            if (!enPared && PuedeDisparar()) Disparar();
         }
         else if (gatilloPulsado && gatillo <= umbralSoltar)
         {
