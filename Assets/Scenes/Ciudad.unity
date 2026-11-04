@@ -36032,7 +36032,7 @@ MonoBehaviour:
   interactor: {fileID: 1842249726}
   capasEscalables:
     serializedVersion: 2
-    m_Bits: 251
+    m_Bits: 59
   offsetPalma: {x: 0.02, y: 0.02, z: 0.06}
   radioContacto: 0.08
   ayudaSegundaMano: 2.5
@@ -55216,7 +55216,6 @@ GameObject:
   - component: {fileID: 1380541800}
   - component: {fileID: 1380541799}
   - component: {fileID: 1380541806}
-  - component: {fileID: 1380541807}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -55570,7 +55569,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1537300036}
         m_TargetAssemblyTypeName: WebSlingerEnergia, Assembly-CSharp
         m_MethodName: Sumar
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -55579,31 +55578,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1380541807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380541797}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49b9a26a66a4e140866d1ed54fac6c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
-  maxima: 100
-  costeDisparo: 4
-  costeTiron: 2
-  infinita: 0
-  alCambiar:
-    m_PersistentCalls:
-      m_Calls: []
-  alRecargar:
-    m_PersistentCalls:
-      m_Calls: []
-  alAgotarse:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1380695806 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 2509cc5763ca17f4598bf61fd585a93e, type: 3}
@@ -59428,7 +59402,6 @@ GameObject:
   - component: {fileID: 1454506980}
   - component: {fileID: 1454506979}
   - component: {fileID: 1454506978}
-  - component: {fileID: 1454506976}
   - component: {fileID: 1454506981}
   m_Layer: 5
   m_Name: MenuGancho
@@ -59437,36 +59410,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1454506976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1454506975}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee10491ef6d5d1d49a270cf6b09bdc19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Oculus.VR::OVROverlayCanvas
-  _mipmapMode: 0
-  _dynamicResolution: 1
-  _redrawResolutionThreshold: 2147483647
-  rectTransform: {fileID: 1454506980}
-  maxTextureSize: 2048
-  manualRedraw: 0
-  renderInterval: 1
-  renderIntervalFrameOffset: 0
-  superSample: 0
-  layer: 5
-  opacity: 2
-  shape: 0
-  curveRadius: 1
-  overlapMask: 0
-  compositionMode: 1
-  enable3D: 0
-  depthRange: 0.5
-  _overlayEnabled: 1
 --- !u!114 &1454506978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72272,7 +72215,7 @@ MonoBehaviour:
   interactor: {fileID: 1203018753}
   capasEscalables:
     serializedVersion: 2
-    m_Bits: 251
+    m_Bits: 59
   offsetPalma: {x: -0.05, y: -0.05, z: 0.06}
   radioContacto: 0.08
   ayudaSegundaMano: 2.5
@@ -81451,7 +81394,6 @@ GameObject:
   - component: {fileID: 2011316247}
   - component: {fileID: 2011316253}
   - component: {fileID: 2011316254}
-  - component: {fileID: 2011316255}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -81805,7 +81747,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1537300036}
         m_TargetAssemblyTypeName: WebSlingerEnergia, Assembly-CSharp
         m_MethodName: Sumar
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -81814,31 +81756,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2011316255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2011316245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d49b9a26a66a4e140866d1ed54fac6c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WebSlingerEnergia
-  maxima: 100
-  costeDisparo: 4
-  costeTiron: 2
-  infinita: 0
-  alCambiar:
-    m_PersistentCalls:
-      m_Calls: []
-  alRecargar:
-    m_PersistentCalls:
-      m_Calls: []
-  alAgotarse:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1001 &2011980821
 PrefabInstance:
   m_ObjectHideFlags: 0
