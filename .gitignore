@@ -116,3 +116,6 @@ InitTestScene*.unity*
 # Escenas de recuperación de Unity tras un cierre inesperado
 /[Aa]ssets/_Recovery/
 /[Aa]ssets/_Recovery.meta
+
+/My project_BurstDebugInformation_DoNotShip
+/aentregarSpiderSGI_BackUpThisFolder_ButDontShipItWithYourGame

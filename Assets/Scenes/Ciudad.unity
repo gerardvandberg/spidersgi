@@ -36033,12 +36033,12 @@ MonoBehaviour:
   capasEscalables:
     serializedVersion: 2
     m_Bits: 59
-  offsetPalma: {x: 0.02, y: 0.02, z: 0.06}
+  offsetPalma: {x: -0.2, y: 0.02, z: 0.2}
   radioContacto: 0.08
   ayudaSegundaMano: 2.5
   agarrarConGripMantenido: 1
-  multiplicadorImpulso: 1.3
-  impulsoMaximo: 9
+  multiplicadorImpulso: 4
+  impulsoMaximo: 12
 --- !u!1 &934075822 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: cc0981408e7c8db4f9f80a57938fd5e3, type: 3}
@@ -62267,8 +62267,8 @@ MonoBehaviour:
   usarGiroCabeza: 1
   giroInicio: 40
   giroMaximoEfecto: 180
-  aperturaCerrada: 0.4
-  intensidadMaxima: 0.407
+  aperturaCerrada: 0.354
+  intensidadMaxima: 0.602
   tiempoCierre: 0.12
   tiempoApertura: 0.5
   tiempoFundidoCierre: 0.06
@@ -72185,7 +72185,7 @@ MonoBehaviour:
   umbralPulsar: 0.6
   umbralSoltar: 0.35
   condiciones: []
-  soltarSiSeBloquea: 1
+  soltarSiSeBloquea: 0
   fuenteEnergia: {fileID: 0}
 --- !u!114 &1795855337
 MonoBehaviour:
@@ -72206,7 +72206,7 @@ MonoBehaviour:
       m_Name: 
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: 320eaf0f-78bc-49a2-a7ed-233fd14a5856
+      m_Id: 4512f6d2-af6c-4b2b-bdbe-158b25261458
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -72216,12 +72216,12 @@ MonoBehaviour:
   capasEscalables:
     serializedVersion: 2
     m_Bits: 59
-  offsetPalma: {x: -0.05, y: -0.05, z: 0.06}
+  offsetPalma: {x: 0.2, y: -0.02, z: 0.2}
   radioContacto: 0.08
   ayudaSegundaMano: 2.5
   agarrarConGripMantenido: 1
-  multiplicadorImpulso: 1.3
-  impulsoMaximo: 9
+  multiplicadorImpulso: 4
+  impulsoMaximo: 12
 --- !u!1001 &1796360198
 PrefabInstance:
   m_ObjectHideFlags: 0
